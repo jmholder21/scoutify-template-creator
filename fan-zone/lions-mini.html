@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lions Mini — Lewis County Gameday</title>
+<meta name="claude:search" content="Lions Mini is a 4 by 4 mini crossword from the Lewis County Gameday Fan Zone. Tap a square, read the across or down clue, and type letters until every row and column is filled; a timer keeps score and a Copy button shares your time. Royal blue, red and white styling with a calm card layout. Similar to daily mini crossword puzzles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f4fb,#060a24);--ink:light-dark(#0b1240,#eef1ff);--soft:light-dark(#5a6596,#9fb0e8);
+  --card:light-dark(#dfe5fa,#111a52);--cell:light-dark(#fff,#1b2668);--line:light-dark(#c7cff0,#2a3780);
+  --royal:#1f3fbf;--red:#e8203f;--word:light-dark(#bcd0ff,#2f4bc0);--hot:light-dark(#ffd23f,#ffd23f);--hotink:#0b1240;--good:#1b9e5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font:900 clamp(30px,8vw,40px)/1.05 Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.5px}
+.brand{font:700 13px Archivo,sans-serif;color:var(--red)}
+.card{background:var(--card);border-radius:30px;padding:24px 18px 20px;transform:rotate(-1.2deg);transition:transform .4s ease;box-shadow:0 18px 40px -24px rgba(11,18,64,.6)}
+.playing .card{transform:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,340px);margin:0 auto;touch-action:manipulation}
+.c{position:relative;aspect-ratio:1;border-radius:14px;background:var(--cell);border:0;padding:0;color:var(--ink);font:900 clamp(26px,9vw,38px) Archivo,sans-serif;text-transform:uppercase;display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s}
+.c:nth-child(odd){transform:rotate(.6deg)}.c:nth-child(3n){transform:rotate(-.7deg)}
+.c i{position:absolute;left:9px;top:6px;font:700 13px Archivo,sans-serif;font-style:normal;color:var(--soft)}
+.c.w{background:var(--word)}
+.c.on{background:var(--hot);color:var(--hotink)}.c.on i{color:var(--hotink)}
+.c.bad{color:var(--red);text-decoration:line-through 3px}
+.c.rev{color:var(--royal)}
+.done .c{background:var(--royal);color:#fff;animation:pop .5s ease both}.done .c i{color:#c9d5ff}
+.done .c:nth-child(4n+2){animation-delay:.05s}.done .c:nth-child(4n+3){animation-delay:.1s}.done .c:nth-child(4n){animation-delay:.15s}
+@keyframes pop{40%{transform:scale(1.08) rotate(0)}100%{transform:none}}
+.meta{text-align:center;font:700 19px Archivo,sans-serif;margin:18px 0 16px}
+.meta span{color:var(--soft);font-weight:500}
+.clue{display:flex;align-items:center;gap:8px;margin:18px 0 12px;background:var(--cell);border-radius:16px;padding:6px}
+.clue p{flex:1;margin:0;font-size:17px;line-height:1.35;text-align:center}
+.clue b{color:var(--red)}
+.arrow{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font:900 20px Archivo,sans-serif;cursor:pointer;flex:none}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--royal);color:#fff;font:700 19px Archivo,sans-serif;cursor:pointer;transform:rotate(-1.2deg)}
+.btn.red{background:var(--red)}
+.btn:active{transform:scale(.98)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.ghost{min-height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.timer{font:700 15px Archivo,sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#key{position:fixed;left:-200px;top:0;opacity:0;font-size:16px;width:10px}
+.win{text-align:center;margin-top:16px}
+.win h2{font:900 30px/1.05 Archivo,sans-serif;margin:6px 0}
+.win p{margin:4px 0 16px;color:var(--soft)}
+.list{margin-top:26px}
+.list h3{font:700 15px Archivo,sans-serif;color:var(--soft);margin:0 0 8px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--cell);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.pick button.cur{border-color:var(--royal);background:var(--royal);color:#fff}
+.pick button.solved::after{content:" ✓"}
+.clues{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:15px}
+.clues h3{font:700 14px Archivo,sans-serif;color:var(--red);margin:0 0 6px}
+.clues ol{margin:0;padding:0;list-style:none}
+.clues li{padding:4px 6px;border-radius:8px;cursor:pointer;line-height:1.35}
+.clues li b{margin-right:6px}
+.clues li.on{background:var(--word)}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+  <header><h1>A small pause</h1><span class="brand">Lions Fan Zone</span></header>
+
+  <section class="card">
+    <div class="grid" id="grid" aria-label="Crossword grid"></div>
+
+    <div id="intro">
+      <p class="meta">4 × 4 <span>·</span> A minute for you</p>
+      <button class="btn" id="play">Play</button>
+    </div>
+
+    <div id="game" class="hidden">
+      <div class="clue"><button class="arrow" id="prev" aria-label="Previous clue">‹</button><p id="clue"></p><button class="arrow" id="next" aria-label="Next clue">›</button></div>
+      <div class="row">
+        <button class="ghost" id="check">Check</button>
+        <button class="ghost" id="reveal">Reveal</button>
+        <button class="ghost" id="clear">Clear</button>
+      </div>
+      <p class="meta" style="margin:14px 0 0"><span class="timer" id="time">0:00</span></p>
+    </div>
+
+    <div id="win" class="win hidden">
+      <h2 id="winHead">Nothing but net</h2>
+      <p id="winText"></p>
+      <button class="btn red" id="share">Copy my time</button>
+    </div>
+  </section>
+
+  <div class="clues hidden" id="clues"></div>
+
+  <div class="list">
+    <h3>More minis</h3>
+    <div class="pick" id="pick"></div>
+  </div>
+
+  <p class="note">Go Lions! · Lewis County Gameday</p>
+  <input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-hidden="true">
+</main>
+
+<script>
+{
+const PUZZLES = [
+ {
+  "id": "pep-band",
+  "title": "Pep Band",
+  "name": "A minute for you",
+  "rows": [
+   "band",
+   "area",
+   "rear",
+   "barn"
+  ],
+  "across": [
+   "The pep ___ plays the fight song",
+   "The lane, also called the three-second ___",
+   "Back of the team bus",
+   "Nickname for an old, loud gym on a Friday night"
+  ],
+  "down": [
+   "Jab from the student section",
+   "Lewis County and the surrounding ___",
+   "Like a heartbreaking ___ miss at the buzzer",
+   "“___ it!” after a missed free throw"
+  ]
+ },
+ {
+  "id": "paws-up",
+  "title": "Paws Up",
+  "name": "Before tip-off",
+  "rows": [
+   "paws",
+   "exit",
+   "else",
+   "peep"
+  ],
+  "across": [
+   "Lion feet, or a student section's hand sign",
+   "Where fans head after the final horn",
+   "Who ___ but the Lions?",
+   "Not a ___ from the visitors after that dunk"
+  ],
+  "down": [
+   "Quick look at the scoreboard",
+   "It turns the team bus's wheels",
+   "Like a veteran point guard's decisions",
+   "Euro ___ (a crafty layup move)"
+  ]
+ },
+ {
+  "id": "tied-game",
+  "title": "Tied Game",
+  "name": "A halftime puzzle",
+  "rows": [
+   "tied",
+   "edge",
+   "slob",
+   "test"
+  ],
+  "across": [
+   "Like the score with ten seconds left",
+   "Home-court advantage, in a word",
+   "Sideline out-of-bounds play, in coach-speak",
+   "A tough rival on the schedule, for the Lions"
+  ],
+  "down": [
+   "Pop quiz, or a road game in a hostile gym",
+   "Not running, like the bus before the trip",
+   "Things a good coach keeps in check",
+   "What you owe after losing a bet on the rival game"
+  ]
+ }
+];
+
+const $ = id => document.getElementById(id);
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
+const solved = store.get('lionsMiniSolved') || {};
+
+const today = new Date();
+const dayIndex = Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate()) - new Date(2026,0,1)) / 864e5);
+let pi = ((dayIndex % PUZZLES.length) + PUZZLES.length) % PUZZLES.length;
+
+let P, ans, fill, flags, cur = 0, dir = 'a', t0 = 0, tick = null, done = false, used = false;
+
+function load(i){
+  pi = i; P = PUZZLES[i];
+  ans = P.rows.join('').toUpperCase().split('');
+  fill = Array(16).fill(''); flags = Array(16).fill('');
+  cur = 0; dir = 'a'; done = false; used = false;
+  clearInterval(tick); $('time').textContent = '0:00';
+  $('app').classList.remove('playing','done');
+  $('intro').classList.remove('hidden'); $('game').classList.add('hidden'); $('win').classList.add('hidden'); $('clues').classList.add('hidden');
+  $('intro').querySelector('.meta').innerHTML = `4 × 4 <span>·</span> ${P.name}`;
+  $('play').textContent = solved[P.id] ? 'Play again' : 'Play';
+  renderPick(); render();
+}
+
+function num(i){ const r = i>>2, c = i&3; return r===0 ? c+1 : c===0 ? r+1 : 0; }
+function wordCells(i,d){ const r=i>>2,c=i&3; return [0,1,2,3].map(k => d==='a' ? r*4+k : k*4+c); }
+function clueFor(i,d){ const n = d==='a' ? (i>>2) : (i&3); return { n:n+1, d, text: d==='a' ? P.across[n] : P.down[n] }; }
+
+function render(){
+  const active = $('app').classList.contains('playing') && !done;
+  const w = active ? wordCells(cur,dir) : [];
+  $('grid').innerHTML = fill.map((ch,i)=>{
+    const cls = ['c', active && w.includes(i)?'w':'', active && i===cur?'on':'', flags[i]].join(' ');
+    const n = num(i);
+    return `<button class="${cls}" data-i="${i}" aria-label="Square ${(i>>2)+1}, ${(i&3)+1}${ch?', '+ch:''}">${n?`<i>${n}</i>`:''}${ch}</button>`;
+  }).join('');
+  if(active){
+    const c = clueFor(cur,dir);
+    $('clue').innerHTML = `<b>${c.n}${dir==='a'?'A':'D'}</b> ${c.text}`;
+    $('clues').innerHTML = ['a','d'].map(d=>`<div><h3>${d==='a'?'Across':'Down'}</h3><ol>${(d==='a'?P.across:P.down).map((t,k)=>`<li data-d="${d}" data-k="${k}" class="${d===dir && (d==='a'?(cur>>2):(cur&3))===k?'on':''}"><b>${k+1}</b>${t}</li>`).join('')}</ol></div>`).join('');
+  }
+}
+
+function renderPick(){
+  $('pick').innerHTML = PUZZLES.map((p,i)=>`<button data-i="${i}" class="${i===pi?'cur':''} ${solved[p.id]?'solved':''}">${p.title}</button>`).join('');
+}
+
+function start(){
+  $('app').classList.add('playing');
+  $('intro').classList.add('hidden'); $('game').classList.remove('hidden'); $('clues').classList.remove('hidden');
+  t0 = Date.now(); clearInterval(tick);
+  tick = setInterval(()=>{ $('time').textContent = fmt(Date.now()-t0) }, 250);
+  render(); focusKey();
+}
+function fmt(ms){ const s = Math.floor(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+function focusKey(){ $('key').focus({preventScroll:true}); }
+
+function select(i){
+  if(done) return;
+  if(i===cur) dir = dir==='a'?'d':'a'; else cur = i;
+  render(); focusKey();
+}
+function step(delta){
+  const w = wordCells(cur,dir), k = w.indexOf(cur) + delta;
+  if(k>=0 && k<4) cur = w[k];
+}
+function nextOpen(){
+  const w = wordCells(cur,dir), k = w.indexOf(cur);
+  for(let j=k+1;j<4;j++) if(!fill[w[j]]){ cur=w[j]; return; }
+  if(fill.every(Boolean)) return;
+  moveClue(1, true);
+}
+function moveClue(delta, toEmpty){
+  const order = [0,1,2,3].map(k=>['a',k]).concat([0,1,2,3].map(k=>['d',k]));
+  let idx = order.findIndex(([d,k]) => d===dir && k===(dir==='a'?cur>>2:cur&3));
+  for(let n=0;n<8;n++){
+    idx = (idx+delta+8)%8;
+    const [d,k] = order[idx], cells = wordCells(d==='a'?k*4:k, d);
+    const empty = cells.find(c=>!fill[c]);
+    if(!toEmpty || empty!==undefined){ dir=d; cur = empty!==undefined ? empty : cells[0]; return; }
+  }
+}
+
+function type(ch){
+  if(done) return;
+  fill[cur] = ch; if(flags[cur]==='bad') flags[cur]='';
+  nextOpen(); render(); checkWin();
+}
+function back(){
+  if(done) return;
+  if(fill[cur] && flags[cur]!=='rev'){ fill[cur]=''; flags[cur]=''; }
+  else { step(-1); if(flags[cur]!=='rev'){ fill[cur]=''; flags[cur]=''; } }
+  render();
+}
+
+function checkWin(){
+  if(fill.some(f=>!f)) return;
+  if(fill.join('')===ans.join('')){
+    done = true; clearInterval(tick);
+    const time = fmt(Date.now()-t0);
+    if(!used){ const best = solved[P.id]; if(!best || toSec(time) < toSec(best)) solved[P.id] = time; }
+    else if(!solved[P.id]) solved[P.id] = 'assisted';
+    store.set('lionsMiniSolved', solved);
+    $('app').classList.add('done');
+    $('game').classList.add('hidden'); $('clues').classList.add('hidden'); $('win').classList.remove('hidden');
+    $('winHead').textContent = used ? 'Final buzzer' : ['Nothing but net','Swish','And one'][Math.floor(Math.random()*3)];
+    $('winText').textContent = used ? `Solved with a little help in ${time}.` : `You solved “${P.title}” in ${time}.`;
+    $('share').dataset.t = time;
+    renderPick(); render(); $('key').blur();
+  } else {
+    $('clue').innerHTML = `<b>Close!</b> Something's not quite right. Try Check.`;
+  }
+}
+function toSec(t){ if(!t || t==='assisted') return 1e9; const [m,s]=t.split(':'); return +m*60 + +s; }
+
+$('grid').addEventListener('click', e=>{
+  const b = e.target.closest('.c'); if(!b) return;
+  if(!$('app').classList.contains('playing')){ start(); }
+  select(+b.dataset.i);
+});
+$('play').addEventListener('click', start);
+$('prev').addEventListener('click', ()=>{ moveClue(-1,false); render(); focusKey(); });
+$('next').addEventListener('click', ()=>{ moveClue(1,false); render(); focusKey(); });
+$('clues').addEventListener('click', e=>{
+  const li = e.target.closest('li'); if(!li || done) return;
+  dir = li.dataset.d; const k = +li.dataset.k, cells = wordCells(dir==='a'?k*4:k, dir);
+  cur = cells.find(c=>!fill[c]) ?? cells[0]; render(); focusKey();
+});
+$('check').addEventListener('click', ()=>{
+  fill.forEach((f,i)=>{ if(f && f!==ans[i]) flags[i]='bad'; }); used = true; render(); focusKey();
+});
+$('reveal').addEventListener('click', ()=>{
+  wordCells(cur,dir).forEach(i=>{ if(fill[i]!==ans[i]){ fill[i]=ans[i]; flags[i]='rev'; } });
+  used = true; render(); checkWin(); if(!done) focusKey();
+});
+$('clear').addEventListener('click', ()=>{
+  fill = fill.map((f,i)=> flags[i]==='rev' ? f : ''); flags = flags.map(f=> f==='rev'?f:''); render(); focusKey();
+});
+$('pick').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) load(+b.dataset.i); });
+$('share').addEventListener('click', async ()=>{
+  const txt = `Lions Mini · ${P.title}\nSolved in ${$('share').dataset.t}${used?' (with help)':''} 🦁\nLewis County Gameday Fan Zone`;
+  try{ await navigator.clipboard.writeText(txt); $('share').textContent = 'Copied!'; }
+  catch(e){ $('share').textContent = 'Copy not allowed here'; }
+  setTimeout(()=>{ $('share').textContent = 'Copy my time'; }, 1800);
+});
+
+function onKey(e){
+  if(!$('app').classList.contains('playing') || done) return;
+  const k = e.key;
+  if(/^[a-z]$/i.test(k)){ e.preventDefault(); type(k.toUpperCase()); }
+  else if(k==='Backspace'){ e.preventDefault(); back(); }
+  else if(k==='ArrowRight'||k==='ArrowLeft'){ e.preventDefault(); if(dir!=='a'){dir='a';} else step(k==='ArrowRight'?1:-1); render(); }
+  else if(k==='ArrowDown'||k==='ArrowUp'){ e.preventDefault(); if(dir!=='d'){dir='d';} else step(k==='ArrowDown'?1:-1); render(); }
+  else if(k==='Tab'||k==='Enter'){ e.preventDefault(); moveClue(e.shiftKey?-1:1,false); render(); }
+  else if(k===' '){ e.preventDefault(); dir = dir==='a'?'d':'a'; render(); }
+}
+document.addEventListener('keydown', onKey);
+// Phone keyboards: read letters from the hidden input
+$('key').addEventListener('input', e=>{
+  const v = e.target.value.replace(/[^a-z]/gi,''); e.target.value='';
+  for(const ch of v) type(ch.toUpperCase());
+});
+$('key').addEventListener('keydown', e=>{ if(e.key==='Backspace'){ e.preventDefault(); e.stopPropagation(); if(!done) back(); } else if(/^[a-z]$/i.test(e.key)) { e.stopPropagation(); } });
+
+load(pi);
+}
+</script>
+</body>
+</html>
