@@ -1,0 +1,334 @@
+<!--
+  LEWIS COUNTY LIONS · FAN ZONE PAGE (keeps your illustrated game cards)
+  ------------------------------------------------------------------------
+  Paste this whole block in place of the current Fan Zone content
+  (the hero box, the share buttons, all the game cards and the ad slot).
+  Everything is scoped under .fzc so it won't affect the rest of the site.
+
+  TO SET UP (all in the <script> near the bottom):
+  1. HERO_IMG: the address of your big "Fan Zone" illustration.
+  2. GAMES: for each game fill in
+       url  – the game's page
+       img  – the address of that game's card illustration
+       desc – the description (the ones here are placeholders)
+       credit – the photo credit line, or '' for none
+     Tip: on your live page, right-click a card picture > "Copy image address".
+  3. FEATURED_ID: which daily game gets the big "Today's Game" panel.
+  4. SPONSOR_URL: where "Become a sponsor" goes.
+  5. If your site header stays stuck to the top while scrolling, set
+     --fzc-sticky-top below to its height (e.g. 64px) so the filter bar
+     sits under it.
+  Your site already loads Teko and Barlow; delete the <link> if you like.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<section class="fzc" aria-labelledby="fzc-title">
+<style>
+.fzc{--blue:#1f3fae;--red:#e31b23;--red-lt:#ff5a61;--navy:#0b1430;--navy2:#13235c;--ink:#c9d3f5;--fzc-sticky-top:0px;
+  font-family:'Barlow',system-ui,sans-serif;color:#fff;max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.fzc *{box-sizing:border-box}
+.fzc a,.fzc button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.fzc :focus-visible{outline:3px solid var(--red-lt);outline-offset:3px}
+.fzc-teko{font-family:'Teko',sans-serif;font-weight:600;line-height:1;text-transform:uppercase}
+.fzc-stripe{height:14px;border-radius:3px;background:linear-gradient(var(--red) 0 33%,#fff 33% 50%,var(--blue) 50% 83%,transparent 83%)}
+
+/* ---------- hero ---------- */
+.fzc-hero{display:grid;grid-template-columns:1fr;border:3px solid #fff;border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 var(--red);background:var(--blue)}
+@media (min-width:860px){.fzc-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.fzc-hero-img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;background:var(--navy2)}
+@media (min-width:860px){.fzc-hero-img{order:2}}
+.fzc-hero-panel{padding:24px 20px;display:flex;flex-direction:column;gap:18px;justify-content:center;
+  background-image:repeating-linear-gradient(-35deg,rgba(255,255,255,.06) 0 10px,transparent 10px 22px)}
+.fzc-kicker{font-size:20px;letter-spacing:.2em;color:#fff;opacity:.9}
+.fzc-title{margin:0;font-family:'Teko',sans-serif;font-weight:700;font-size:clamp(68px,11vw,104px);line-height:.82;text-transform:uppercase;
+  transform:rotate(-3deg);transform-origin:left bottom;text-shadow:3px 3px 0 var(--red),6px 6px 0 var(--navy)}
+.fzc-hero-credit{font-size:12px;color:#dfe6ff;margin:0}
+
+.fzc-today{display:block;position:relative;overflow:hidden;text-decoration:none;color:#fff;border:3px solid #fff;border-radius:20px;background:var(--red);box-shadow:5px 5px 0 var(--navy)}
+.fzc-today-top{display:flex;gap:14px;align-items:center;padding:14px 16px;position:relative}
+.fzc-today-thumb{width:92px;height:62px;flex:none;border-radius:12px;border:3px solid #fff;object-fit:cover;background:var(--navy2)}
+.fzc-pilltag{display:inline-block;background:var(--navy);color:#fff;font-size:16px;letter-spacing:.12em;padding:4px 10px 0;border-radius:99px}
+.fzc-today-name{display:block;font-family:'Teko',sans-serif;font-weight:700;font-size:44px;line-height:.9;text-transform:uppercase;margin-top:4px;text-shadow:2px 2px 0 var(--navy)}
+.fzc-today-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--navy);position:relative}
+.fzc-streak{display:block;font-size:14px;font-weight:800;color:var(--red-lt)}
+.fzc-clock{display:block;font-size:12.5px;font-weight:700;color:#fff}
+.fzc-rays{position:absolute;width:600px;height:600px;left:-200px;top:-250px;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.13) 0 9deg,transparent 9deg 18deg);animation:fzc-spin 40s linear infinite}
+
+/* ---------- buttons ---------- */
+.fzc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:5px 22px 0;border-radius:99px;border:3px solid #fff;
+  font-family:'Teko',sans-serif;font-weight:600;font-size:24px;line-height:1;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .12s ease,box-shadow .12s ease}
+.fzc-btn--red{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--navy)}
+.fzc-btn--ghost{background:transparent;color:#fff}
+.fzc-btn:active{transform:translate(3px,3px);box-shadow:none}
+.fzc-btn svg{margin-top:-5px}
+.fzc-icon{width:48px;height:48px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.fzc-icon:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- sticky filters ---------- */
+.fzc-filters{position:sticky;top:var(--fzc-sticky-top);z-index:5;margin:28px -16px 0;padding:12px 16px;background:rgba(11,20,48,.94);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:2px solid var(--navy2)}
+.fzc-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fzc-chips::-webkit-scrollbar{display:none}
+.fzc-chip{flex:none;min-height:44px;padding:5px 18px 0;border-radius:99px;border:3px solid #fff;background:transparent;color:#fff;cursor:pointer;
+  font-family:'Teko',sans-serif;font-weight:600;font-size:21px;letter-spacing:.05em;text-transform:uppercase}
+.fzc-chip[aria-pressed="true"]{background:#fff;color:var(--navy)}
+
+/* ---------- sections ---------- */
+.fzc-section{margin-top:34px;scroll-margin-top:calc(var(--fzc-sticky-top) + 84px)}
+.fzc-section h2{margin:0 0 8px;font-family:'Teko',sans-serif;font-weight:700;font-size:46px;line-height:1;text-transform:uppercase;text-shadow:3px 3px 0 var(--red),5px 5px 0 var(--blue)}
+.fzc-section .fzc-stripe{margin-bottom:20px}
+.fzc-grid{display:grid;grid-template-columns:1fr;gap:26px}
+@media (min-width:720px){.fzc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- game cards ---------- */
+.fzc-card{display:flex;flex-direction:column;border:3px solid #fff;border-radius:22px;overflow:hidden;background:var(--navy2);box-shadow:6px 6px 0 var(--blue);
+  transition:transform .15s ease,box-shadow .15s ease;animation:fzc-pop .35s ease both}
+.fzc-card:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--blue)}
+.fzc-card[data-cat="Daily"]{box-shadow:6px 6px 0 var(--red)}
+.fzc-card[data-cat="Daily"]:hover{box-shadow:8px 9px 0 var(--red)}
+.fzc-art{position:relative;display:block;border-bottom:3px solid #fff;background:var(--navy)}
+.fzc-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.fzc-art:active img{filter:brightness(.92)}
+.fzc-credit{position:absolute;right:8px;bottom:6px;max-width:80%;font-size:10.5px;line-height:1.3;color:#fff;background:rgba(11,20,48,.72);padding:2px 7px;border-radius:6px}
+.fzc-flag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;border:2px solid #fff;font-size:18px;letter-spacing:.1em;padding:4px 10px 0;border-radius:99px}
+.fzc-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.fzc-tags{display:flex;gap:6px;flex-wrap:wrap}
+.fzc-tag{font-family:'Teko',sans-serif;font-weight:600;font-size:17px;letter-spacing:.1em;text-transform:uppercase;line-height:1;padding:4px 10px 1px;border-radius:99px;background:var(--navy);color:#fff}
+.fzc-tag--cat{background:var(--blue)}
+.fzc-card[data-cat="Daily"] .fzc-tag--cat{background:var(--red)}
+.fzc-name{margin:0;font-family:'Teko',sans-serif;font-weight:700;font-size:38px;line-height:.92;text-transform:uppercase}
+.fzc-desc{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.fzc-status{font-size:13.5px;font-weight:800;color:var(--ink)}
+.fzc-status.is-done{color:#8fe3a8}
+.fzc-status.is-hot{color:var(--red-lt)}
+.fzc-actions{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:6px}
+.fzc-actions .fzc-btn{flex:1}
+
+.fzc-sponsor{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;border:3px dashed #fff;border-radius:22px;background:var(--blue);
+  background-image:repeating-linear-gradient(-35deg,rgba(255,255,255,.07) 0 10px,transparent 10px 22px)}
+.fzc-sponsor h3{margin:0;font-family:'Teko',sans-serif;font-weight:700;font-size:40px;line-height:.95;text-transform:uppercase;text-shadow:3px 3px 0 var(--red)}
+.fzc-sponsor p{margin:0;font-size:15px;line-height:1.45;color:#dfe6ff}
+
+.fzc-empty{color:var(--ink);font-size:16px;padding:30px 0}
+.fzc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(92vw,420px);z-index:1000;background:var(--red);color:#fff;
+  border:3px solid #fff;border-radius:18px;padding:12px 14px;font:800 14px/1.35 'Barlow',system-ui,sans-serif;box-shadow:4px 4px 0 var(--navy)}
+
+@keyframes fzc-pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fzc-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fzc *{animation:none!important;transition:none!important}}
+</style>
+
+  <div class="fzc-hero">
+    <img class="fzc-hero-img" data-fzc-hero-img alt="Illustrated Lewis County Lions player dunking under a Fan Zone sign" width="1200" height="900">
+    <div class="fzc-hero-panel">
+      <div>
+        <div class="fzc-kicker fzc-teko">Lewis County Gameday</div>
+        <h1 class="fzc-title" id="fzc-title">Fan Zone</h1>
+      </div>
+      <div data-fzc-today></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="fzc-btn fzc-btn--ghost" style="font-size:21px" data-fzc-share-page>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+          Share the Fan Zone
+        </button>
+      </div>
+      <p class="fzc-hero-credit">Illustration based on a JD Visuals photograph.</p>
+    </div>
+  </div>
+
+  <div class="fzc-filters">
+    <div class="fzc-chips" role="group" aria-label="Filter games" data-fzc-chips></div>
+  </div>
+
+  <div data-fzc-sections></div>
+
+<script>
+(function () {
+  /* ================= EDIT THESE ================= */
+  var HERO_IMG = 'PASTE-FAN-ZONE-ILLUSTRATION-ADDRESS';
+  var FEATURED_ID = 'lionle';
+  var SPONSOR_URL = '/contact';
+  var GAMES = [
+    { id: 'lionle', name: 'Lionle', cat: 'Daily', time: '2 min', url: '/lionle',
+      img: 'PASTE-LIONLE-IMAGE-ADDRESS', alt: 'Lions cheerleaders and players around the Lionle logo',
+      desc: 'Guess the daily five-letter word in six tries.', credit: '' },
+    { id: 'mini', name: 'Lions Mini', cat: 'Daily', time: '1 min', url: '/lions-mini',
+      img: 'PASTE-LIONS-MINI-IMAGE-ADDRESS', alt: 'Lions player holding a basketball beside the Lions Mini crossword logo',
+      desc: 'A quick 4×4 basketball crossword. Solve it fast and share your time.', credit: 'Illustration based on a JD Visuals photograph.' },
+    { id: 'cross', name: 'Crossword', cat: 'Daily', time: '10 min', url: '/crossword',
+      img: 'PASTE-CROSSWORD-IMAGE-ADDRESS', alt: 'Lions player and crossword grid under a Crossword Puzzle banner',
+      desc: 'Fill in the full crossword using clues about this season’s Lions.', credit: '' },
+    { id: 'search', name: 'Word Search', cat: 'Daily', time: '4 min', url: '/word-search',
+      img: 'PASTE-WORD-SEARCH-IMAGE-ADDRESS', alt: 'Lions cheerleader beside a word search puzzle grid',
+      desc: 'Find every hidden basketball word in the grid.', credit: '' },
+    { id: 'eight', name: 'Hit That Eight!', cat: 'Arcade', time: '1 min', url: '/hit-that-eight',
+      img: 'PASTE-HIT-THAT-EIGHT-IMAGE-ADDRESS', alt: 'Lions cheerleader with a megaphone next to arrow buttons',
+      desc: 'Tap the arrows to the beat, hit the eight, and share your score.', credit: '' },
+    { id: 'hoops', name: 'Gameday Hoops', cat: 'Arcade', time: '1 min', url: '/gameday-hoops', isNew: true,
+      img: 'PASTE-HOOPS-IMAGE-ADDRESS', alt: 'Lions player shooting at a hoop under a Pop-A-Shot Hoops banner',
+      desc: 'Swipe to shoot. See how many baskets you can make before time runs out.', credit: '' },
+    { id: 'hard', name: 'Hard to Kill', cat: 'Arcade', time: '3 min', url: '/hard-to-kill',
+      img: 'PASTE-HARD-TO-KILL-IMAGE-ADDRESS', alt: 'Lions player rising for a layup under the Hard to Kill logo',
+      desc: 'Beat the clock and survive as long as you can in the arcade game.', credit: '' },
+    { id: 'name', name: 'Name That Lion', cat: 'Trivia', time: '3 min', url: '/name-that-lion',
+      img: 'PASTE-NAME-THAT-LION-IMAGE-ADDRESS', alt: 'Lions cheerleader and player around the Name That Lion logo',
+      desc: 'Match players to the clues and see how well you know the roster.', credit: '' },
+    { id: 'color', name: 'Coloring Book', cat: 'Chill', time: 'Any time', url: '/coloring-book',
+      img: 'PASTE-COLORING-BOOK-IMAGE-ADDRESS', alt: 'Lions player and cheerleader next to crayons and the Coloring Book logo',
+      desc: 'A different Lions photo becomes a coloring page each day. Color it, save it, or print it.', credit: '' },
+    { id: 'jigsaw', name: 'Lions Jigsaw', cat: 'Chill', time: '5 min', url: '/lions-jigsaw',
+      img: 'PASTE-JIGSAW-IMAGE-ADDRESS', alt: 'Lions team photo under the Lions Jigsaw Challenge banner',
+      desc: 'Put the team photo back together in 4, 9, 16 or 25 pieces.', credit: '' }
+  ];
+  var SECTIONS = [
+    { cat: 'Daily',  title: 'Daily Puzzles' },
+    { cat: 'Arcade', title: 'Arcade' },
+    { cat: 'Trivia', title: 'Trivia' },
+    { cat: 'Chill',  title: 'Chill Out' }
+  ];
+  /* ============================================== */
+
+  var root = document.currentScript.closest('.fzc');
+  var $ = function (s) { return root.querySelector(s); };
+  var filter = 'All';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function byId(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
+
+  /* ---- progress saved on the fan's own device ---- */
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem('fz:' + k); localStorage.setItem('fz:' + k, v); } catch (e) { return null; } }
+  function day(offset) { var d = new Date(); d.setDate(d.getDate() + (offset || 0)); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function playedToday(id) { return store('played:' + id) === day(); }
+  function everPlayed(id) { return !!store('played:' + id); }
+  function streak(id) { var last = store('played:' + id); return (last === day() || last === day(-1)) ? parseInt(store('streak:' + id) || '0', 10) : 0; }
+  function markPlayed(id) {
+    if (playedToday(id)) return;
+    store('streak:' + id, String(store('played:' + id) === day(-1) ? streak(id) + 1 : 1));
+    store('played:' + id, day());
+  }
+  function status(g) {
+    var r = store('result:' + g.id);
+    if (g.cat === 'Daily') {
+      if (playedToday(g.id)) return { t: 'Played today ✓' + (r ? ' · ' + r : ''), c: 'is-done' };
+      var s = streak(g.id);
+      return s ? { t: s + '-day streak · play today to keep it', c: 'is-hot' } : { t: 'New puzzle every day', c: '' };
+    }
+    if (r) return { t: 'Last: ' + r, c: 'is-done' };
+    if (everPlayed(g.id)) return { t: 'Played ✓', c: 'is-done' };
+    if (g.isNew) return { t: 'New game', c: 'is-hot' };
+    return { t: '', c: '' };
+  }
+
+  var SHARE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M16 6l-4-4-4 4M12 2v13"/></svg>';
+
+  /* ---- today's game ---- */
+  function renderToday() {
+    var g = byId(FEATURED_ID), el = $('[data-fzc-today]');
+    if (!g) { el.innerHTML = ''; return; }
+    var done = playedToday(g.id), s = streak(g.id);
+    var line = done ? s + '-day streak · Solved today' : (s ? s + '-day streak · Keep it alive' : 'Start your streak today');
+    el.innerHTML =
+      '<a class="fzc-today" href="' + esc(g.url) + '" data-fzc-play="' + g.id + '">' +
+        '<span class="fzc-rays" aria-hidden="true"></span>' +
+        '<span class="fzc-today-top"><img class="fzc-today-thumb" src="' + esc(g.img) + '" alt="" width="92" height="62">' +
+          '<span><span class="fzc-pilltag fzc-teko">Today’s game</span><span class="fzc-today-name">' + esc(g.name) + '</span></span></span>' +
+        '<span class="fzc-today-bar"><span><span class="fzc-streak">' + esc(line) + '</span><span class="fzc-clock">New puzzle in <span data-fzc-clock></span></span></span>' +
+          '<span class="fzc-btn fzc-btn--red" style="min-height:42px;font-size:22px">' + (done ? 'Play again' : 'Play') + '</span></span>' +
+      '</a>';
+    tick();
+  }
+  function tick() {
+    var el = $('[data-fzc-clock]'); if (!el) return;
+    var now = new Date(), mid = new Date(now); mid.setHours(24, 0, 0, 0);
+    var left = Math.max(0, Math.floor((mid - now) / 1000)), p = function (n) { return String(n).padStart(2, '0'); };
+    el.textContent = Math.floor(left / 3600) + 'h ' + p(Math.floor(left % 3600 / 60)) + 'm ' + p(left % 60) + 's';
+  }
+  setInterval(tick, 1000);
+
+  /* ---- filters ---- */
+  function renderChips() {
+    var cats = ['All'].concat(SECTIONS.map(function (s) { return s.cat; }));
+    $('[data-fzc-chips]').innerHTML = cats.map(function (c) {
+      return '<button type="button" class="fzc-chip" aria-pressed="' + (c === filter) + '" data-fzc-filter="' + c + '">' + c + '</button>';
+    }).join('');
+  }
+
+  /* ---- cards ---- */
+  function card(g, i) {
+    var st = status(g), done = g.cat === 'Daily' ? playedToday(g.id) : everPlayed(g.id);
+    return '<article class="fzc-card" data-cat="' + g.cat + '" style="animation-delay:' + (i * 50) + 'ms" aria-labelledby="fzc-n-' + g.id + '">' +
+      '<a class="fzc-art" href="' + esc(g.url) + '" data-fzc-play="' + g.id + '" tabindex="-1" aria-hidden="true">' +
+        '<img src="' + esc(g.img) + '" alt="' + esc(g.alt) + '" width="1600" height="900" loading="lazy" decoding="async">' +
+        (g.isNew && !everPlayed(g.id) ? '<span class="fzc-flag fzc-teko">New</span>' : '') +
+        (g.credit ? '<span class="fzc-credit">' + esc(g.credit) + '</span>' : '') +
+      '</a>' +
+      '<div class="fzc-body">' +
+        '<div class="fzc-tags"><span class="fzc-tag fzc-tag--cat">' + g.cat + '</span><span class="fzc-tag">' + esc(g.time) + '</span></div>' +
+        '<h3 class="fzc-name" id="fzc-n-' + g.id + '">' + esc(g.name) + '</h3>' +
+        '<p class="fzc-desc">' + esc(g.desc) + '</p>' +
+        (st.t ? '<div class="fzc-status ' + st.c + '">' + esc(st.t) + '</div>' : '') +
+        '<div class="fzc-actions">' +
+          '<a class="fzc-btn fzc-btn--red" href="' + esc(g.url) + '" data-fzc-play="' + g.id + '">' + (done ? 'Play again' : 'Play ' + esc(g.name)) + '</a>' +
+          '<button type="button" class="fzc-icon" data-fzc-share="' + g.id + '" aria-label="Share ' + esc(g.name) + '">' + SHARE_SVG + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  var SPONSOR =
+    '<div class="fzc-sponsor"><h3>Your ad could be here</h3>' +
+    '<p>Reach Lewis County fans and support Gameday by sponsoring the Fan Zone.</p>' +
+    '<div><a class="fzc-btn fzc-btn--red" href="' + esc(SPONSOR_URL) + '">Become a sponsor</a></div></div>';
+
+  function renderSections() {
+    var html = '', n = 0;
+    SECTIONS.forEach(function (sec, si) {
+      if (filter !== 'All' && filter !== sec.cat) return;
+      var list = GAMES.filter(function (g) { return g.cat === sec.cat; });
+      if (!list.length) return;
+      var cards = list.map(function (g) { return card(g, n++); }).join('');
+      if (filter === 'All' && si === SECTIONS.length - 1) cards += SPONSOR;
+      html += '<section class="fzc-section" id="fzc-' + sec.cat.toLowerCase() + '"><h2>' + esc(sec.title) + '</h2><div class="fzc-stripe"></div><div class="fzc-grid">' + cards + '</div></section>';
+    });
+    $('[data-fzc-sections]').innerHTML = html || '<p class="fzc-empty">No games here yet.</p>';
+  }
+  function renderAll() { renderToday(); renderChips(); renderSections(); }
+
+  /* ---- sharing ---- */
+  var toastEl, toastT;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'fzc-toast'; toastEl.setAttribute('role', 'status'); }
+    toastEl.textContent = msg; document.body.appendChild(toastEl);
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.remove(); }, 2600);
+  }
+  function share(title, text, url) {
+    url = new URL(url || location.href, location.href).href;
+    if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
+    var full = text + ' ' + url;
+    if (navigator.clipboard) navigator.clipboard.writeText(full).then(function () { toast('Link copied. Paste it anywhere to share!'); }, function () { toast(full); });
+    else toast(full);
+  }
+
+  /* ---- clicks ---- */
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-fzc-filter],[data-fzc-play],[data-fzc-share],[data-fzc-share-page]');
+    if (!t) return;
+    if (t.hasAttribute('data-fzc-filter')) {
+      filter = t.getAttribute('data-fzc-filter'); renderChips(); renderSections();
+      var f = $('.fzc-filters'); if (f.getBoundingClientRect().top <= parseFloat(getComputedStyle(root).getPropertyValue('--fzc-sticky-top')) + 1) f.scrollIntoView();
+    } else if (t.hasAttribute('data-fzc-play')) {
+      markPlayed(t.getAttribute('data-fzc-play')); /* the link then opens the game */
+    } else if (t.hasAttribute('data-fzc-share')) {
+      var g = byId(t.getAttribute('data-fzc-share')), r = store('result:' + g.id);
+      share(g.name, r ? 'I got ' + r + ' on ' + g.name + '! Can you beat me? 🦁' : 'Play ' + g.name + ' in the Lewis County Gameday Fan Zone! 🦁', g.url);
+    } else if (t.hasAttribute('data-fzc-share-page')) {
+      share('Lewis County Gameday Fan Zone', 'Play games in the Lewis County Gameday Fan Zone! 🦁');
+    }
+  });
+
+  $('[data-fzc-hero-img]').src = HERO_IMG;
+  renderAll();
+})();
+</script>
+</section>
